@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>लग्नाचे निमंत्रण | प्रतीक ❤️ पूर्वी</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-red: #8b0000;
+    --haldi-yellow: #ffcc00;
+    --gold: #d4af37;
+    --bg-cream: #fff8f0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Noto Serif Devanagari', serif;
+    background: linear-gradient(#fff8f0, #ffe6cc);
+    text-align: center;
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Opening Card */
+.card {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #fff0db, #ffd9b3);
+    cursor: pointer;
+    position: relative;
+    z-index: 100;
+    border: 15px solid #fff;
+    box-sizing: border-box;
+}
+
+.card h1 {
+    font-size: 26px;
+    color: var(--primary-red);
+    padding: 25px;
+    border: 2px double var(--gold);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.content {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+.om { font-size: 30px; color: #b22222; margin-top: 15px; }
+
+/* Music Toggle Button */
+#music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-red);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    font-size: 20px;
+}
+
+/* --- ROYAL NAME BOX --- */
+.royal-name-box {
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    margin: 35px auto;
+    max-width: 420px;
+    padding: 40px 10px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(139, 0, 0, 0.15);
+}
+
+.royal-name-box::before, .royal-name-box::after {
+    content: "";
+    position: absolute;
+    width: 40px; height: 40px;
+    border: 3px solid var(--gold);
+}
+.royal-name-box::before { top: -8px; left: -8px; border-right: none; border-bottom: none; }
+.royal-name-box::after { bottom: -8px; right: -8px; border-left: none; border-top: none; }
+
+.names-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.name-text {
+    font-size: 38px;
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+.heart-icon {
+    font-size: 35px;
+    color: #e31b23;
+    animation: heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+/* --- COUNTDOWN BOX --- */
+.timer-box {
+    background: #fff;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    padding: 10px 25px;
+    display: inline-block;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+#timer { font-size: 16px; font-weight: bold; color: #006400; }
+
+/* --- LOCATION CARDS --- */
+.location-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    max-width: 450px;
+    margin: 25px auto;
+    border-top: 5px solid var(--gold);
+}
+
+.haldi-card { border-top: 5px solid var(--haldi-yellow); }
+
+.map-frame {
+    width: 100%;
+    height: 180px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.location-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+}
+
+.qr-code img { width: 70px; border-radius: 8px; border: 1px solid #eee; }
+
+.btn-map {
+    display: block;
+    background: #34a853;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Muhurat Box */
+.muhurat-box {
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    margin: 25px auto;
+    max-width: 420px;
+    overflow: hidden;
+}
+.muhurat-title { background: var(--primary-red); color: #fff; padding: 10px; font-weight: bold; }
+.muhurat-content { display: flex; justify-content: space-around; padding: 15px 5px; }
+.muhurat-divider { width: 1px; height: 35px; background: var(--gold); opacity: 0.4; }
+
+/* Share Section */
+.share-section {
+    background: #fff;
+    border: 2px dashed var(--gold);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 40px auto;
+    max-width: 400px;
+}
+
+.btn-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 15px;
+    width: 85%;
+    font-size: 15px;
+}
+.btn-whatsapp { background: #25d366; }
+.btn-drive { background: #4285F4; }
+
+.flower { position: fixed; top: -10px; z-index: 50; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+
+<body>
+
+<!-- WEDDING MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="music-control" onclick="toggleMusic()">🎵</div>
+
+<div class="card" onclick="openCard()">
+    <div style="font-size: 50px; margin-bottom: 20px;">📩</div>
+    <h1>पाटील परिवार तर्फे<br>आग्रहाचे निमंत्रण</h1>
+    <p>निमंत्रण उघडण्यासाठी क्लिक करा</p>
+</div>
+
+<div class="content" id="content">
+
+    <div class="om">|| ॐ श्री गणेशाय नमः ||</div>
+    <h2 style="color: var(--primary-red); margin-top: 14px; font-size: 24px;">॥ शुभ विवाह ॥</h2>
+
+    <!-- NAME BOX -->
+    <div class="royal-name-box">
+        <div class="names-container">
+            <span class="name-text">प्रतीक</span>
+            <span class="heart-icon">❤️</span>
+            <span class="name-text">पूर्वी</span>
+        </div>
+    </div>
+
+    <!-- TIMER BOX -->
+    <div class="timer-box">
+        <div id="timer">लोड होत आहे...</div>
+    </div>
+
+    <!-- MUHURAT BOX -->
+    <div class="muhurat-box">
+        <div class="muhurat-title">📅 शुभ विवाह मुहूर्त</div>
+        <div class="muhurat-content">
+            <div><b>बुधवार</b></div>
+            <div class="muhurat-divider"></div>
+            <div><b>१३ मे २०२६</b></div>
+            <div class="muhurat-divider"></div>
+            <div><b>दु. १:३७ वा.</b></div>
+        </div>
+    </div>
+
+    <!-- HALDI SECTION -->
+    <div class="location-card haldi-card">
+        <h3 style="color: #b8860b; margin-top: 0;">💛 हळदी समारंभ</h3>
+        <p style="margin-bottom: 10px;"><b>मंगळवार, १२ मे २०२६</b></p>
+        <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3779.1678253139265!2d73.0132378!3d18.7125301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7f967a544c01d%3A0x7d0a6a2416b7f3!2sR36Q%2BJ75%2C%20Jite%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1715430000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="location-info">
+            <div style="flex:1; font-size: 13px;">
+                <b>निवास स्थान:</b> मु. जिते, ता. पेण, जि. रायगड
+            </div>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/maps/search/?api=1&query=R36Q%2BJ75+Jite+Maharashtra" alt="QR">
+            </div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=R36Q%2BJ75+Jite+Maharashtra" target="_blank" class="btn-map" style="background: #e6b800;">🏠 निवास स्थानाचा मार्ग पहा</a>
+    </div>
+
+    <!-- WEDDING SECTION -->
+    <div class="location-card">
+        <h3 style="color: var(--primary-red); margin-top: 0;">💍 शुभ विवाह सोहळा</h3>
+        <p style="margin-bottom: 10px;"><b>बुधवार, १३ मे २०२६</b></p>
+        <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3778.6946!2d72.9351!3d18.7180!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7fbc674d9e92d%3A0x8e820197779d86b7!2sPX56%2BGW8%2C%20Kopar%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1715500000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="location-info">
+            <div style="flex:1; font-size: 13px;">
+                <b>विवाह स्थळ:</b> कोपर, ता. अलिबाग, जि. रायगड
+            </div>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/maps/search/?api=1&query=PX56%2BGW8+Kopar+Maharashtra" alt="QR">
+            </div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=PX56%2BGW8+Kopar+Maharashtra" target="_blank" class="btn-map">🚗 मंगल कार्यालयाचा मार्ग पहा</a>
+    </div>
+
+    <!-- PHOTO SHARE SECTION -->
+    <div class="share-section">
+        <div style="font-size: 35px;">📸</div>
+        <h3 style="color: var(--primary-red); margin: 10px 0;">सुंदर क्षण आमच्याशी शेअर करा</h3>
+        <p style="font-size: 14px; color: #666; line-height: 1.6;">
+            या सोहळ्यातील तुमचे काढलेले फोटो आणि व्हिडिओ आम्हाला ड्राइव्हवर अपलोड करून या आठवणीत सहभागी व्हा!
+        </p>
+
+        <a href="https://drive.google.com/drive/folders/1kuhWL7V88hHVmAk0y-zOUmhvxhlui_gU" target="_blank" class="btn-share btn-drive">
+            <span style="font-size: 20px; margin-right: 10px;">☁️</span> ड्राइव्हवर अपलोड करा
+        </a>
+
+        <a href="https://wa.me/918237632318?text=प्रतीक आणि पूर्वीच्या लग्नाचे काही खास क्षण! 📸✨" target="_blank" class="btn-share btn-whatsapp">
+            <span style="font-size: 20px; margin-right: 10px;">💬</span> व्हॉट्सॲपवर पाठवा
+        </a>
+    </div>
+
+    <div style="margin: 40px 0; padding-bottom: 60px;">
+        <p style="font-size: 18px; color: #4b0082; font-style: italic; padding: 0 20px;">
+            "आमच्या आयुष्यातील या नवीन सुरुवातीचे साक्षीदार व्हा आणि हे सुंदर क्षण आमच्यासोबत साजरे करा..."
+        </p>
+        <br>
+        🙏 <b>निमंत्रक:</b><br>
+        <span style="font-size: 22px; color: var(--primary-red);"><b>समस्त पाटील परिवार</b></span>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById('music');
+const musicControl = document.getElementById('music-control');
+
+function openCard() {
+    document.querySelector('.card').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    musicControl.style.display = 'flex';
+    playMusic();
+}
+
+function playMusic() {
+    music.volume = 0.5;
+    music.play().then(() => {
+        musicControl.innerHTML = "⏸️";
+    }).catch(e => {
+        musicControl.innerHTML = "▶️";
+    });
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicControl.innerHTML = "⏸️";
+    } else {
+        music.pause();
+        musicControl.innerHTML = "▶️";
+    }
+}
+
+// Countdown Logic
+var weddingDate = new Date("May 13, 2026 13:37:00").getTime();
+setInterval(function() {
+    var now = new Date().getTime();
+    var d = weddingDate - now;
+    var days = Math.floor(d / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((d % (1000 * 60)) / 1000);
+    
+    if (d > 0) {
+        document.getElementById("timer").innerHTML = "⏳ लग्नासाठी: " + days + " दिवस " + hours + " तास " + mins + " मि " + secs + " से ";
+    } else {
+        document.getElementById("timer").innerHTML = "🎉 लग्न सोहळा सुरू आहे! 🎉";
+    }
+}, 1000);
+
+// Falling Flowers
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => { flower.remove(); }, 6000);
+}
+setInterval(createFlower, 400);
+</script>
+
+</body>
+</html>
